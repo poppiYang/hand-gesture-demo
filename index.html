@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手部关键点检测Demo - 手语识别方向</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            min-height:100vh;padding:20px;
+        }
+        .container{
+            max-width:900px;margin:0 auto;
+            background:#fff;border-radius:20px;
+            padding:40px;box-shadow:0 20px 60px rgba(0,0,0,.3);
+        }
+        h1{text-align:center;color:#333;margin-bottom:5px}
+        .subtitle{text-align:center;color:#666;margin-bottom:20px}
+        .tags{text-align:center;margin:15px 0}
+        .tag{
+            display:inline-block;background:#667eea;color:#fff;
+            padding:5px 15px;border-radius:20px;font-size:.9em;margin:4px;
+        }
+        .section{
+            margin:25px 0;padding:20px;
+            background:#f8f9fa;border-radius:10px;
+        }
+        .section h2{
+            color:#667eea;border-bottom:2px solid #667eea;
+            padding-bottom:10px;margin-bottom:15px;
+        }
+        .section p,.section li{line-height:1.8;color:#555}
+        .section ul{margin-left:20px}
+        video{width:100%;border-radius:10px;box-shadow:0 5px 20px rgba(0,0,0,.2)}
+        .tech-stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+        .tech-item{
+            background:#667eea;color:#fff;
+            padding:8px 15px;border-radius:5px;font-size:.9em;
+        }
+        .footer{text-align:center;margin-top:30px;color:#999;font-size:.9em}
+        .highlight{color:#667eea;font-weight:bold}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 标题 -->
+        <h1>🖐️ 手部关键点实时检测系统</h1>
+        <p class="subtitle">基于 MediaPipe Hands | 计算机视觉与深度学习</p>
+        <div class="tags">
+            <span class="tag">手语识别方向</span>
+            <span class="tag">计算机视觉</span>
+            <span class="tag">深度学习</span>
+            <span class="tag">MediaPipe</span>
+        </div>
+
+        <!-- 个人介绍 -->
+        <div class="section">
+            <h2>👤 个人介绍</h2>
+            <p>你好！我是<span class="highlight">杨其然</span>，就读于<span class="highlight">上海大学人工智能专业（计算机学院）</span>。</p>
+            <p>之所以尝试这个Demo，是因为我对<strong>计算机视觉和深度学习</strong>有着浓厚的兴趣，希望通过项目来提升对深度学习框架的熟悉度、培养开发能力。此外，我对此项目的应用场景感兴趣。手语识别不仅能帮助听障人士更好地沟通，也是CV领域一个极具挑战性的方向。作为大一学生，我通过此项目对mediapipe进行了入门，借此快速搭建了实时监测系统。</p>
+        </div>
+
+        <!-- Demo视频 -->
+        <div class="section">
+            <h2>🎬 Demo演示</h2>
+            <video controls poster="">
+                <source src="demo.mp4" type="video/mp4">
+                您的浏览器不支持视频标签，请<a href="demo.mp4">下载观看</a>
+            </video>
+            <p style="text-align:center;color:#888;margin-top:10px;">
+                ▲ 屏幕录制：手部关键点实时检测与手势识别（30秒演示）
+            </p>
+        </div>
+
+        <!-- 技术方案 -->
+        <div class="section">
+            <h2>🔧 技术方案与实现思路</h2>
+            
+            <p><strong>核心框架：</strong>MediaPipe Hands + OpenCV</p>
+            
+            <p><strong>实现思路：</strong></p>
+            <ul>
+                <li>使用 <strong>MediaPipe Hands</strong> 模型检测手部<strong>21个关键点</strong>（指尖、关节、手腕等）</li>
+                <li>通过 <strong>OpenCV</strong> 实时捕捉摄像头视频流，逐帧处理</li>
+                <li>基于<strong>关键点之间的几何位置关系</strong>判断每根手指的弯曲/张开状态：
+                    <ul>
+                        <li>拇指：比较指尖与IP关节的x坐标（区分左右手）</li>
+                        <li>其他四指：指尖y坐标 &lt; PIP关节y坐标 → 手指张开</li>
+                    </ul>
+                </li>
+                <li>统计张开手指数量，映射到<strong>6种基本手势</strong>（0-5指）</li>
+                <li>利用MediaPipe内置分类器<strong>区分左右手</strong>（不同颜色显示）</li>
+                <li>实时绘制骨架连线、指尖状态（绿=张开/红=弯曲）与手势标签</li>
+            </ul>
+            
+            <p style="margin-top:15px;"><strong>技术栈：</strong></p>
+            <div class="tech-stack">
+                <span class="tech-item">Python 3.9</span>
+                <span class="tech-item">MediaPipe 0.10.5</span>
+                <span class="tech-item">OpenCV 4.x</span>
+                <span class="tech-item">NumPy</span>
+            </div>
+            
+            <p style="margin-top:15px;"><strong>功能一览：</strong></p>
+            <ul>
+                <li>✅ 手势识别：拳头✊ / 张开🖐️ / 比划数字1-5</li>
+                <li>✅ 手指数量实时统计</li>
+                <li>✅ 左右手区分（左手绿色，右手红色）</li>
+                <li>✅ 指尖状态可视化（张开=绿色圆点，弯曲=红色圆点）</li>
+                <li>✅ FPS实时显示</li>
+                <li>✅ 视频录制功能（按R键）</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Hand Gesture Recognition Demo | 手语识别方向 | Powered by MediaPipe</p>
+        </div>
+    </div>
+</body>
+</html>
